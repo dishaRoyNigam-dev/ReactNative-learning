@@ -1,0 +1,11 @@
+1) let, const, var 
+✅ Rule to remember
+const by default. let when you must reassign. var never.
+2) Template Literals
+Template literals use backticks ` instead of quotes. They give you two superpowers:
+1. String interpolation with ${...}
+2. Multi-line strings without \n
+3. Nested backticks inside ${} (useful later)
+
+3)Operators 
+Arithmetic,Assignment, Comparison ,Logical , Ternary (inline if/else) ,  Nullish coalescing ?? and optional chaining ?.  , typeof
