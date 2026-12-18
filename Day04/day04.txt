@@ -1,0 +1,13 @@
+1) reduce()
+reduce() collapses an array into a single value — a number, string, object, or even another array.
+ It's the most powerful array method and the one most people avoid. Today you master it.
+2) find() and findIndex()
+find() returns the first element that passes a test, or undefined if none does. findIndex() returns its index, or -1.
+3) some() and every()
+Both return a boolean. Neither modifies the array.
+
+some() → true if at least one element passes the test
+
+every() → true if all elements pass the test
+4) sort()
+sort() orders an array. It mutates the original — the only method today that does. This trips up almost everyone.
