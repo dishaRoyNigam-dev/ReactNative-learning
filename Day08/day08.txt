@@ -1,0 +1,33 @@
+1) Why TypeScript? 
+TypeScript is JavaScript with a type system added on top. You write .ts files, 
+the TypeScript compiler checks them, then it strips the types away and emits plain .js files that Node or React
+npm init -y
+npm install -D typescript @types/node
+npx tsc --version
+npx tsc --init
+2) Basic Types
+3.1 string, number, boolean
+const firstName: string = "Asha";
+const age: number = 25;
+const isLearning: boolean = true;
+3.2 Type inference — you don't always need to annotate
+TypeScript can often infer the type from the value:
+const city = "Bengaluru";     // inferred as string
+const year = 2026;            // inferred as number
+const isReady = false;        // inferred as boolean
+3.3 Arrays
+Two equivalent syntaxes:
+const skills: string[] = ["JavaScript", "TypeScript", "React"];
+const scores: Array<number> = [90, 85, 88];
+
+3.4 Tuples
+A tuple is an array with a fixed length and a known type at each position. The order matters.
+const userTuple: [string, number] = ["Asha", 25];
+const coordinates: [number, number] = [12.97, 77.59];
+const rgb: [number, number, number] = [255, 0, 127];
+3.5 any — the escape hatch you should avoid
+any turns off type checking for that value. It spreads silently and defeats the purpose of TypeScript.
+let data: any = "hello";
+data = 42;          // allowed
+data = { x: 1 };    // allowed
+data.nonExistent(); // allowed — no error, but will crash at runtime
