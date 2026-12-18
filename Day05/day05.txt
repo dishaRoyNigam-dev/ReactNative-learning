@@ -1,0 +1,58 @@
+1)   What Is a Promise?
+JavaScript is single-threaded — it can only do one thing at a time. 
+A Promise is the object that represents a value that will exist in the future. 
+It's how JS handles slow operations (network requests, timers, file reads) without blocking.
+.then() returns a new Promise — that's why you can chain.
+
+.catch() catches any rejection anywhere above it in the chain.
+
+.finally() runs on both success and failure (great for hiding a loading spinner).
+2) async / await
+async before a function → the function always returns a Promise.
+
+await before a Promise → pauses the function until the Promise settles, then returns its resolved value (or throws its rejection).
+
+3) try / catch / finally with await
+When a Promise rejects and you await it, it throws — exactly like a synchronous error. So you catch it with try/catch.
+4) Promise.all, allSettled, race, any
+4.1 Promise.all — wait for all, fail fast
+const p1 = wait(1000, "A");
+const p2 = wait(1500, "B");
+const p3 = wait(500, "C");
+
+const results = await Promise.all([p1, p2, p3]);
+console.log(results); // ['A', 'B', 'C']  — order matches input, not completion
+Resolves when all succeed, with an array of results in input order.
+
+Rejects immediately if any one rejects.
+
+4.2 Promise.allSettled — wait for all, never fails
+function fail(ms, msg) {
+  return new Promise((_, reject) => setTimeout(() => reject(new Error(msg)), ms));
+}
+
+const results = await Promise.allSettled([
+  wait(1000, "A"),
+  fail(500, "B failed"),
+  wait(800, "C"),
+]);
+
+console.log(results);
+// [
+//   { status: 'fulfilled', value: 'A' },
+//   { status: 'rejected', reason: Error: B failed },
+//   { status: 'fulfilled', value: 'C' }
+// ]
+Always resolves, with an array of { status, value | reason } objects.
+
+Never rejects.
+
+Promise.race — first to settle wins
+const winner = await Promise.race([
+  wait(300, "fast"),
+  wait(1000, "slow"),
+]);
+console.log(winner); // "fast"
+Resolves or rejects with the first Promise to settle.
+
+Classic use: a timeout wrapper.
