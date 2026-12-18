@@ -1,0 +1,29 @@
+1) Spread Operator 
+Spread expands an iterable (array, string, object) into individual elements. Think of it as "unpacking."
+const a = [1, 2, 3];
+const b = [4, 5, 6];
+
+// Combine arrays
+const combined = [...a, ...b];
+console.log(combined); // [1, 2, 3, 4, 5, 6]
+
+// Copy an array (shallow copy)
+const copy = [...a];
+copy.push(99);
+console.log(a);    // [1, 2, 3]      ← original untouched
+console.log(copy); // [1, 2, 3, 99]
+
+// Insert elements in the middle
+const inserted = [0, ...a, 3.5, ...b];
+console.log(inserted); // [0, 1, 2, 3, 3.5, 4, 5, 6]
+
+2) Rest Operator 
+The same ... syntax becomes rest when used to collect multiple values into one array or object.
+ Context decides whether it's spread (expand) or rest (collect)
+
+3)map()  
+map() creates a new array by applying a function to every element of the original array. The original is never modified
+
+4) filter()
+filter() creates a new array containing only the elements that pass a test (return truthy from the callback).
+ The original is never modified.
