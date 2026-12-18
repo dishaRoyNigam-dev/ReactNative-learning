@@ -1,0 +1,16 @@
+1) export
+A module is just a .js file. By default, everything inside a file is private. To share something with other files, you export it. To use it elsewhere, you import it.
+
+There are two kinds of exports: named and default. You can use both, but a file can have only one default export.
+1.2 Default export
+One per file. Usually the "main thing" the file provides.
+// logger.js
+
+export default function log(message) {
+  console.log(`[LOG] ${message}`);
+}
+
+2) import
+2.1 Importing named exports
+// Curly braces — names must match exactly
+import { add, multiply } from "./math.js";
