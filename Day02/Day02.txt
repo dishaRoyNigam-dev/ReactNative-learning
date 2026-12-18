@@ -1,0 +1,52 @@
+1) Arrow Functions 
+An arrow function is a shorter way to write a function expression.
+1.1 The basic syntax
+
+// Traditional function declaration
+function add(a, b) {
+  return a + b;
+}
+
+// Function expression
+const add2 = function (a, b) {
+  return a + b;
+};
+
+// Arrow function
+const add3 = (a, b) => {
+  return a + b;
+};
+
+1.2 Implicit return
+If the arrow function body is a single expression, you can drop the braces and the return keyword:
+
+// Explicit body — needs `return`
+const square = (n) => {
+  return n * n;
+};
+
+// Concise body — implicit return
+const square2 = (n) => n * n;
+
+// Even shorter — single param doesn't need parentheses
+const square3 = n => n * n;
+
+
+2) Default Parameters
+Default parameters let a function use a fallback value when an argument is undefined
+3)Destructuring
+Destructuring lets you unpack values from objects and arrays into variables in one line.
+const user = {
+  name: "Asha",
+  age: 25,
+  city: "Bengaluru",
+};
+
+// Without destructuring
+const name1 = user.name;
+const age1 = user.age;
+const city1 = user.city;
+
+// With destructuring
+const { name, age, city } = user;
+console.log(name, age, city); // "Asha" 25 "Bengaluru"
